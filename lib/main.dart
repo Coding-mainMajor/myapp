@@ -16,21 +16,24 @@ class Home extends StatelessWidget {
         centerTitle: true,
         backgroundColor: Colors.red[600],
       ),
-      body: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.end,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            padding: EdgeInsets.fromLTRB(30, 40, 30, 40),
-            child: Text("Hello World"),
+            padding: EdgeInsets.all(20.0),
+            color: Colors.cyan,
+            child: Text('one'),
           ),
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 60, vertical: 100),
-            child: Text("what is the meaning of that"),
+            padding: EdgeInsets.all(30.0),
+            color: Colors.yellow,
+            child: Text('two'),
           ),
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 60, vertical: 100),
-            child: Text("obedience is better than sacrifice"),
+            padding: EdgeInsets.all(40.0),
+            color: Colors.green,
+            child: Text('three'),
           ),
         ],
       ),
