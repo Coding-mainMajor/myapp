@@ -1,98 +1,58 @@
 import 'package:flutter/material.dart';
+import 'quote.dart';
+import 'quote_card.dart';
 
 void main() {
-  runApp(MaterialApp(home: NinjaCard()));
+  runApp(MaterialApp(home: QuoteList()));
 }
 
-class NinjaCard extends StatefulWidget {
-  const NinjaCard({super.key});
+class QuoteList extends StatefulWidget {
+  const QuoteList({super.key});
 
   @override
-  State<NinjaCard> createState() => _NinjaCardState();
+  State<QuoteList> createState() => _QuoteListState();
 }
 
-class _NinjaCardState extends State<NinjaCard> {
-  int ninjaLevel = 0;
+class _QuoteListState extends State<QuoteList> {
+  List<Quote> quotes = [
+    Quote(
+      text:
+          'The greatest glory in living lies not in never falling, but in rising every time we fall.',
+      author: 'Nelson Mandela',
+    ),
+    Quote(
+      text: 'The way to get started is to quit talking and begin doing.',
+      author: 'Walt Disney',
+    ),
+    Quote(
+      text:
+          'Your time is limited, so don\'t waste it living someone else\'s life.',
+      author: 'Steve Jobs',
+    ),
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[900],
+      backgroundColor: Colors.grey[200],
       appBar: AppBar(
-        title: Text(
-          "Ninja ID Card",
-          style: TextStyle(
-            fontFamily: "IndieFlower",
-            fontSize: 24.0,
-            color: Colors.white,
-          ),
-        ),
+        title: Text('Awsome Quotes'),
         centerTitle: true,
-        backgroundColor: Colors.grey[850],
-        elevation: 0.0,
+        backgroundColor: Colors.redAccent,
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          setState(() {
-            ninjaLevel += 1;
-          });
-        },
-        backgroundColor: Colors.yellow[800],
-        child: Icon(Icons.add),
-      ),
-      body: Padding(
-        padding: EdgeInsets.fromLTRB(30.0, 40.0, 30.0, 0.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: CircleAvatar(
-                backgroundImage: AssetImage("assets/ferr-studio.jpg"),
-                radius: 40.0,
+      body: Column(
+        children: quotes
+            .map(
+              (quote) => QuoteCard(
+                quote: quote,
+                delete: () {
+                  setState(() {
+                    quotes.remove(quote);
+                  });
+                },
               ),
-            ),
-            Divider(height: 60.0, color: Colors.grey[800]),
-            Text(
-              "NAME",
-              style: TextStyle(color: Colors.grey, letterSpacing: 2.0),
-            ),
-            SizedBox(height: 10.0),
-            Text(
-              "Chun-Li",
-              style: TextStyle(
-                color: Colors.amberAccent[200],
-                letterSpacing: 2.0,
-                fontSize: 28.0,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            SizedBox(height: 30.0),
-            Text(
-              "CURRENT NINJA LEVEL",
-              style: TextStyle(color: Colors.grey, letterSpacing: 2.0),
-            ),
-            SizedBox(height: 10.0),
-            Text(
-              "$ninjaLevel",
-              style: TextStyle(
-                color: Colors.amberAccent[200],
-                letterSpacing: 2.0,
-                fontSize: 28.0,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            SizedBox(height: 30.0),
-            Row(
-              children: [
-                Icon(Icons.email, color: Colors.grey[400]),
-                SizedBox(width: 10.0),
-                Text(
-                  "chunli@example.com",
-                  style: TextStyle(color: Colors.grey[400], letterSpacing: 2.0),
-                ),
-              ],
-            ),
-          ],
-        ),
+            )
+            .toList(),
       ),
     );
   }
